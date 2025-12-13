@@ -1,11 +1,18 @@
 // insertData.js
+
 const pool = require('./db'); // Adjust path as necessary
 
 async function insertNewRecord(name, address) {
   try {
     const sql = "INSERT INTO customers (name, address) VALUES (?, ?)"; // Use '?' as placeholder for MySQL
     const values = [name, address];
+let sql = "SELECT * FROM customers";
 
+  connection.query(sql, function (err, result, fields) {
+    if (err) throw err;
+    // 'result' is an array of RowDataPacket objects containing the data
+    console.log(result);
+  });
     // Execute the query using the pool
     const [result] = await pool.execute(sql, values);
 
